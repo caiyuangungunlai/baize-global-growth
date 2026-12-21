@@ -1,0 +1,16 @@
+{
+  "name": "industrial ball valves",
+  "company": "Example Valve Co., Ltd.",
+  "category": "industrial-parts",
+  "countries": ["UAE", "Germany", "Vietnam"],
+  "keywords": ["valve", "pipeline", "industrial", "fittings"],
+  "hs_code": "8481.80",
+  "price_range": "USD 8-45/pc FOB",
+  "moq": "500 pcs",
+  "certifications": "CE, ISO 9001",
+  "strengths": "stable casting quality, 25-day lead time, full test reports",
+  "example_received": 1000000,
+  "commission_rate": 0.02,
+  "base_fee": 4999,
+  "pilot_months": 3
+}
