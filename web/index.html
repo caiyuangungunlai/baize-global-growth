@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAIZE Global Buyer Engine｜白泽全球买家开发引擎</title>
+<style>
+  :root{--bg:#faf6ee;--card:#fff;--ink:#4a3f33;--gold:#b28d3e;--line:#e7dcc4;--muted:#8a7a63}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+  header{padding:28px 20px 8px;text-align:center}
+  h1{margin:0;font-size:26px;letter-spacing:1px} .sub{color:var(--muted);margin-top:4px}
+  main{max-width:980px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(74,63,51,.05)}
+  h2{font-size:17px;margin:0 0 12px;border-left:4px solid var(--gold);padding-left:10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);
+    border-radius:8px;font-size:14px;background:#fffdf8;color:var(--ink)}
+  button{background:var(--gold);color:#fff;border:0;border-radius:9px;padding:11px 22px;
+    font-size:15px;cursor:pointer;margin:6px 6px 0 0}
+  button.ghost{background:#fff;color:var(--gold);border:1px solid var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  pre{white-space:pre-wrap;background:#fffdf8;border:1px solid var(--line);
+    border-radius:10px;padding:14px;font-size:13px;max-height:480px;overflow:auto}
+  .warn{background:#fdf3e0;border:1px solid #ecd9ac;border-radius:10px;padding:10px 14px;font-size:13px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>BAIZE Global Buyer Engine</h1>
+  <div class="sub">白泽全球买家开发引擎 · Discover Markets. Find Buyers. Build Relationships. Grow Revenue.</div>
+</header>
+<main>
+  <div class="card">
+    <h2>1 · 输入产品信息</h2>
+    <div class="grid">
+      <div><label>产品英文名 *</label><input id="name" value="industrial ball valves"></div>
+      <div><label>你的公司英文名</label><input id="company" value="Example Valve Co., Ltd."></div>
+      <div><label>品类</label><select id="category">
+        <option value="industrial-parts">工业设备及零部件</option>
+        <option value="packaging">包装材料及商业用品</option>
+        <option value="agri-machinery">农业机械及农用设备</option>
+        <option value="lighting-electrical">商业照明及电气产品</option>
+        <option value="food-processing">食品加工设备</option>
+        <option value="other">其他出口产品</option></select></div>
+      <div><label>目标国家（英文逗号分隔）</label><input id="countries" value="UAE,Germany,Vietnam"></div>
+      <div><label>产品关键词（英文逗号分隔）</label><input id="keywords" value="valve,pipeline,industrial,fittings"></div>
+      <div><label>HS 编码</label><input id="hs" value="8481.80"></div>
+      <div><label>价格带</label><input id="price" value="USD 8-45/pc FOB"></div>
+      <div><label>MOQ</label><input id="moq" value="500 pcs"></div>
+      <div><label>认证</label><input id="certs" value="CE, ISO 9001"></div>
+      <div><label>核心优势（英文一句）</label><input id="strengths" value="stable casting quality, 25-day lead time, full test reports"></div>
+    </div>
+    <button onclick="generate()">生成买家开发工作包</button>
+    <button class="ghost" onclick="fillDemo()">恢复示例</button>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="card"><h2>2 · 市场研究（起始假设，须用检索式核实）</h2>
+      <div id="markets"></div>
+      <p class="warn">评分是起始假设，不是结论。用每行检索式查真实进口数据、渠道与竞品后，再决定首选市场。禁止把假设当数据对客户汇报。</p>
+    </div>
+    <div class="card"><h2>3 · 买家画像</h2><div id="personas"></div></div>
+    <div class="card"><h2>4 · 下载工作包文件</h2>
+      <div id="downloads"></div>
+      <p class="warn">买家清单是模板：逐家调研真实买家并填 source_url，核实后 verified 改 yes 才能开发。禁止编造公司与邮箱。开发信须人工审核、逐家改写、保留退订，禁止群发。</p>
+    </div>
+    <div class="card"><h2>5 · 开发信草稿预览</h2><pre id="outreach"></pre></div>
+  </div>
+
+  <div class="card">
+    <h2>佣金测算（示例，非收入保证）</h2>
+    <div class="grid">
+      <div><label>实际回款金额（元）</label><input id="received" type="number" value="1000000"></div>
+      <div><label>佣金率 %（试点 1–3）</label><input id="rate" type="number" value="2" step="0.1"></div>
+      <div><label>基础服务费（元/月）</label><input id="basefee" type="number" value="4999"></div>
+      <div><label>试点月数</label><input id="months" type="number" value="3"></div>
+    </div>
+    <button onclick="calc()">计算</button>
+    <pre id="comm" class="hidden"></pre>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:13px">
+    WHITE SPACE｜白泽 · 本工具不发送任何邮件、不编造买家、不承诺订单。数据只存在你的浏览器里。</p>
+</main>
+<script>
+const ASSUMPTIONS={UAE:[.8,.7,.5,"转口贸易枢纽，先核实最终消费市场"],Germany:[.75,.65,.85,"认证门槛高，竞争激烈"],
+Vietnam:[.65,.6,.45,"制造业转移带动需求，价格敏感"],"Saudi Arabia":[.8,.55,.5,"项目型采购，注意认证代理"],
+USA:[.9,.75,.85,"市场大获客贵，先选州/细分"],Indonesia:[.7,.55,.5,"区域经销商是关键"],
+India:[.75,.6,.7,"价格竞争强"],Brazil:[.7,.5,.55,"税制清关复杂"],Mexico:[.75,.6,.6,"近岸制造带动零部件"],
+Poland:[.65,.65,.6,"欧盟制造节点"],Turkey:[.65,.55,.6,"本地制造强"],Nigeria:[.6,.4,.4,"付款物流风险先评估"]};
+const CATS={"industrial-parts":{label:"工业设备及零部件",types:["工业品进口商","MRO/工业耗材批发商","设备经销商","OEM采购部","工程承包商采购部"],
+pain:"供货不稳定、规格对不上、交期不可控、售后配件难找",proof:"规格/材质/公差表、检测报告、交期产能、配件售后",
+terms:["industrial distributor","MRO supplier"]},
+packaging:{label:"包装材料及商业用品",types:["包装批发商","进口商","品牌方采购部","电商履约服务商"],
+pain:"起订量高、打样慢、批次色差、旺季断供",proof:"起订量打样周期、材质环保认证、色差控制、旺季产能",
+terms:["packaging distributor","packaging wholesaler"]},
+"agri-machinery":{label:"农业机械及农用设备",types:["农机经销商","区域代理商","农场合作社","配件维修商"],
+pain:"配件供应、售后网络、适应本地作物地形",proof:"适用作物地形、配件供应周期、维修培训、经销政策",
+terms:["agricultural machinery dealer","farm equipment distributor"]},
+"lighting-electrical":{label:"商业照明及电气产品",types:["电气批发商","工程承包商","照明经销商","物业采购部"],
+pain:"认证不全、光衰质保、项目交期、当地标准",proof:"认证清单、质保年限、光效数据、项目供货能力",
+terms:["electrical wholesaler","lighting distributor"]},
+"food-processing":{label:"食品加工设备",types:["食品加工厂采购部","食品设备经销商","工程集成商","中央厨房运营商"],
+pain:"卫生标准、产能匹配、清洗维护、安装培训",proof:"食品接触材质、产能参数、安装调试、培训备件",
+terms:["food processing equipment distributor","food machinery importer"]},
+other:{label:"其他出口产品",types:["进口商","批发商","经销商","品牌方采购部"],
+pain:"供货稳定、价格交期、认证售后",proof:"规格表、认证清单、交期产能、样品政策",terms:["importer","distributor"]}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function product(){return{name:$("name").value.trim(),company:$("company").value.trim(),
+category:$("category").value,countries:$("countries").value.split(",").map(s=>s.trim()).filter(Boolean),
+keywords:$("keywords").value.split(",").map(s=>s.trim()).filter(Boolean),hs:$("hs").value.trim(),
+price:$("price").value.trim(),moq:$("moq").value.trim(),certs:$("certs").value.trim(),
+strengths:$("strengths").value.trim()};}
+function markets(p){return p.countries.map(c=>{const a=ASSUMPTIONS[c]||[.6,.5,.6,"无内置假设，需自行调研"];
+return{country:c,demand:a[0],channel:a[1],competition:a[2],note:a[3],
+score:Math.round((.45*a[0]+.35*a[1]+.2*(1-a[2]))*10000)/10000};}).sort((a,b)=>b.score-a.score);}
+function outreach(p){const c=p.countries[0]||"<国家>";
+return `# 开发信草稿（人工审核后定向发送，禁止群发）
+
+## 给 <目标买家公司>（${c}）— 逐家替换匹配点
+
+### 第 1 封 · 首触（EN）
+Subject: ${p.name} supply — specs & price range
+
+Hello <目标买家公司> team,
+
+I'm with ${p.company||"<你的公司>"}, a Chinese manufacturer of ${p.name}.
+I noticed your business in <对方业务> — the fit we see: <与该买家业务的具体匹配点>.
+Our strengths: ${p.strengths||"<核心优势>"}.
+
+Would a short product brief with specifications and a price range be useful?
+Happy to share details first, no obligation.
+
+If this isn't relevant, reply "unsubscribe" and we won't contact you again.
+
+### 第 2 封 · 跟进（5–7 天后）
+Subject: Re: ${p.name} — sample / catalogue?
+Quick follow-up: we can send a catalogue and discuss samples for ${p.name}.
+What specifications does your market usually require?
+If not relevant, reply "unsubscribe" and we'll close the loop.
+
+### 第 3 封 · 收尾（再 7–10 天）
+Subject: Should I close this file?
+If ${p.name} sourcing isn't a priority this quarter, just say so and I'll stop here.
+If timing is the issue, tell me when to check back.
+`;}
+function buyersTemplate(){const f=["company","country","buyer_type","website","contact_name","contact_role",
+"email","source_url","business_summary","fit_reason","verified","fit_score","stage","next_action","next_action_date","notes"];
+let out=f.join(",")+"\n";for(let i=1;i<=20;i++){out+=`<待调研买家${i}>,,,,,,,,,,no,,researched,核实官网/经营主体/业务相关性后改 verified=yes,,禁止编造公司与邮箱；每行必须有 source_url\n`;}return out;}
+function crm(){const d=new Date(Date.now()+2*864e5).toISOString().slice(0,10);
+return `company,country,stage,fit_score,attribution,last_touch,next_action,next_action_date,inquiry_value,quote_value,order_value,received_amount,notes
+<买家示例行，替换为真实核验买家>,,researched,,baize_developed（须与客户存量名单核对后确认）,,先核实买家真实性与匹配度,${d},,,,,"阶段: researched/verified/contacted/replied/meeting/inquiry/quoted/sample/order/paid/repeat"
+`;}
+function report(p,ms){const cat=CATS[p.category];let r=`# BAIZE 全球买家开发工作包 · ${p.name}\n\n公司：${p.company}｜品类：${cat.label}｜HS：${p.hs}｜价格带：${p.price}｜MOQ：${p.moq}｜认证：${p.certs}\n\n## 1. 市场研究（起始假设，须核实）\n\n| 国家 | 评分 | 需求 | 渠道 | 竞争 | 备注 |\n|---|---|---|---|---|---|\n`;
+ms.forEach(m=>r+=`| ${m.country} | ${m.score} | ${m.demand} | ${m.channel} | ${m.competition} | ${m.note} |\n`);
+r+=`\n建议首选（核实后定）：**${ms[0]?.country||""}**\n\n### 核实检索式\n`;
+ms.forEach(m=>{r+=`\n**${m.country}**\n- ${m.country} imports HS ${p.hs||"<HS>"} statistics\n- ${p.name} importer ${m.country}\n`+
+cat.terms.map(t=>`- ${t} ${m.country}`).join("\n")+"\n";});
+r+=`\n## 2. 买家画像\n`;cat.types.forEach((t,i)=>r+=`\n### P${i+1} ${p.countries[0]||""} · ${t}\n- 痛点：${cat.pain}\n- 他们要的证据：${cat.proof}\n- 淘汰：无真实经营主体/业务无关/无法核实来源\n`);
+r+=`\n## 3. 目标买家清单\n见 buyers-template.csv，逐家调研真实买家，禁止编造。\n\n## 4. 开发信\n见 outreach.md，人工审核定向发送。\n\n## 5. CRM\n见 crm.csv。\n\n## 合规\n定向研究、个性化联系、人工审核；不群发、不编造、不承诺订单；保留来源与退订，拒绝后立即停止。\n`;return r;}
+function download(name,content,type="text/plain"){const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob(["\ufeff"+content],{type:type+";charset=utf-8"}));a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+let files={};
+function generate(){const p=product();if(!p.name){alert("先填产品英文名");return;}
+const ms=markets(p),cat=CATS[p.category];
+$("markets").innerHTML=`<table><tr><th>国家</th><th>评分</th><th>需求</th><th>渠道</th><th>竞争</th><th>备注/核实检索</th></tr>`+
+ms.map(m=>`<tr><td><b>${esc(m.country)}</b></td><td>${m.score}</td><td>${m.demand}</td><td>${m.channel}</td>
+<td>${m.competition}</td><td>${esc(m.note)}<br><code>${esc(m.country)} imports HS ${esc(p.hs||"<HS>")} statistics</code><br>
+<code>${esc(cat.terms[0])} ${esc(m.country)}</code></td></tr>`).join("")+"</table>"+
+`<p>建议首选（核实后定）：<b>${esc(ms[0]?.country||"")}</b></p>`;
+$("personas").innerHTML=`<table><tr><th>优先级</th><th>买家画像</th><th>痛点</th><th>他们要的证据</th></tr>`+
+cat.types.map((t,i)=>`<tr><td>P${i+1}</td><td>${esc(p.countries[0]||"")} · ${esc(t)}</td>
+<td>${esc(cat.pain)}</td><td>${esc(cat.proof)}</td></tr>`).join("")+"</table>";
+files={"report.md":report(p,ms),"buyers-template.csv":buyersTemplate(),
+"outreach.md":outreach(p),"crm.csv":crm(),"product.json":JSON.stringify(p,null,2)};
+$("downloads").innerHTML=Object.keys(files).map(f=>
+`<button class="ghost" onclick="download('${f}',files['${f}'])">下载 ${f}</button>`).join("");
+$("outreach").textContent=files["outreach.md"];
+$("result").classList.remove("hidden");$("result").scrollIntoView({behavior:"smooth"});
+try{localStorage.setItem("baize-product",JSON.stringify(p));}catch(e){}}
+function calc(){const received=+$("received").value||0,rate=(+$("rate").value||0)/100,
+base=+$("basefee").value||0,months=+$("months").value||0,comm=Math.round(received*rate*100)/100;
+$("comm").textContent=JSON.stringify({实际回款:received,佣金率:rate,佣金:comm,
+基础服务费合计:base*months,合计:base*months+comm,
+说明:"示例测算：佣金只按合同约定、已实际回款的新增订单计算，退款/折让/坏账须扣除。不构成订单或收入保证。"},null,2);
+$("comm").classList.remove("hidden");}
+function fillDemo(){location.reload();}
+try{const saved=JSON.parse(localStorage.getItem("baize-product")||"null");
+if(saved){["name","company","category","countries","keywords","hs","price","moq","certs","strengths"]
+.forEach(k=>{if(saved[k])$(k).value=Array.isArray(saved[k])?saved[k].join(","):saved[k];});}}catch(e){}
+</script>
+</body>
+</html>
