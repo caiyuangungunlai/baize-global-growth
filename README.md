@@ -1,33 +1,90 @@
-# BAIZE Global Growth｜白泽全球商业增长
+# BAIZE Global Buyer Engine｜白泽全球买家开发引擎
 
 > **WHITE SPACE｜白泽** · AI-Powered Global Business Growth Partner
 > Discover Markets. Find Buyers. Build Relationships. Grow Revenue.
 
-白泽不是传统外贸代理，也不是卖邮箱名单的获客公司。
-我们是一家 **AI 驱动的全球 B2B 商业增长服务**：帮助中国有产品、有供应链、有交付能力的企业，找到海外真正有采购需求的客户，并持续协助完成从市场研究、客户开发、询盘到订单跟进的过程。
+**这是一个直接能用的工具，不是文章。** 输入产品信息，立刻生成一整套海外买家开发工作包：
+市场研究、买家画像、目标买家清单模板、开发信草稿、CRM 跟进表、佣金测算。
+零依赖、零配置、本地运行（Python 3 标准库），不发送任何邮件，不编造买家，不承诺订单。
 
-客户买的不是数据数量，而是四个结果：
+## 快速开始（任选一种）
 
-1. 知道去哪里卖；
-2. 知道卖给谁；
-3. 获得更多有效商业对话；
-4. 把商业对话转化为实际订单。
+```bash
+# 1) 一键跑通示例（工业球阀 → UAE/德国/越南）
+python3 baize.py demo
 
-> 说明：本仓库公开的是方法、系统设计与可运行骨架。任何服务均不承诺订单或收入；外贸成交受产品、价格、认证、物流、买家预算与周期影响。示例数字仅为说明测算方式，不构成保证。
+# 2) 网页界面：填表生成 + 下载全部文件（或双击 start.sh / start.bat）
+python3 baize.py serve            # 打开 http://127.0.0.1:8765
 
-## 核心产品：BAIZE Global Buyer Engine
+# 3) 交互问答：按提示填产品信息
+python3 baize.py wizard
 
-一套持续运行的海外销售增长服务，五段交付：
+# 4) 命令行生成你自己的产品工作包
+python3 baize.py generate \
+  --name "industrial ball valves" --company "Example Valve Co" \
+  --category industrial-parts --countries UAE,Germany,Vietnam \
+  --keywords valve,pipeline,industrial,fittings \
+  --hs 8481.80 --price "USD 8-45/pc FOB" --moq "500 pcs" \
+  --certs "CE, ISO 9001" --strengths "stable quality, 25-day lead time" \
+  --buyers examples/buyers.csv
 
-| 阶段 | 做什么 | 交付物 |
+# 5) 佣金测算（基础费 + 回款佣金，示例非保证）
+python3 baize.py commission --received 1000000 --rate 0.02
+```
+
+品类 `--category`：`industrial-parts` 工业零部件 / `packaging` 包装 /
+`agri-machinery` 农机 / `lighting-electrical` 照明电气 /
+`food-processing` 食品加工设备 / `other` 其他。
+
+## 生成什么（output/<产品>-<日期>/）
+
+| 文件 | 内容 | 怎么用 |
 |---|---|---|
-| Market Intelligence 市场情报 | 目标国家、竞争格局、进口需求、渠道结构、价格区间 | 市场验证报告 |
-| Buyer Intelligence 采购商情报 | 进口商 / 批发商 / 经销商 / 品牌商 / 制造商，核实采购匹配度 | 经核验的买家清单 + 匹配理由 |
-| AI Lead Generation 客户开发 | 目标客户数据库、逐家业务研究、个性化开发草稿（人工审核） | 开发计划与沟通草稿 |
-| Sales Pipeline 销售转化 | 回复、会议、询价、报价、样品、订单状态管理 | 销售管线看板 |
-| Customer Growth 客户经营 | 复购提醒、客户分层、订单历史、售后与新品推荐 | 客户经营节奏表 |
+| `report.md` | 市场研究评分 + 核实清单与检索式 + 买家画像 | 先按检索式核实真实数据，再定首选市场 |
+| `buyers-template.csv` | 20 行目标买家清单模板 | 逐家调研真实买家填入，每行必须有 `source_url` |
+| `buyers.csv` | 导入真实买家后的匹配评分 | 未核实/无来源/不匹配的自动拦截，不可开发 |
+| `outreach.md` | 3 封英文开发信草稿 + 中文参考 | 人工审核、逐家改写匹配点后定向发送，保留退订 |
+| `crm.csv` | CRM 跟进表（阶段/归因/下一步/日期） | 每天按 `next_action_date` 跟进，阶段只向前 |
+| `commission.json` | 基础费 + 回款佣金测算 | 示例测算，非收入保证 |
+| `product.json` | 本次输入存档 | 下次 `--input product.json` 直接复用 |
 
-与「每月给你 500 个邮箱」的区别：白泽交付的是**经核验的商业机会与持续跟进**，不是名单数量。
+## 真实买家怎么导入
+
+按 `buyers-template.csv` 的字段填真实调研结果，保存为 CSV 后：
+
+```bash
+python3 baize.py generate --input examples/product.json --buyers my-buyers.csv
+```
+
+工具按关键词匹配度打分；**只有 `verified=yes`、有 `source_url`、且匹配度 > 0 的买家
+才标记为可开发**，其余拦截并写明原因。示例见 `examples/buyers.csv`（虚构示例行，
+真实使用必须替换为核验过的真实买家）。
+
+## 诚实边界（写进工具里的规则）
+
+- 市场评分是**起始假设**，工具同时给出核实检索式；禁止把假设当数据对客户汇报。
+- **不编造买家**：清单是模板 + 评分，真实买家靠调研核实。
+- 开发信是**草稿**：人工审核、个性化、保留退订、拒绝后立即停止；不做群发自动化。
+- 佣金只按合同约定、**已实际回款**的新增订单测算；不承诺订单或收入。
+
+## 测试
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## 这是什么服务
+
+白泽不是传统外贸代理，也不是卖邮箱名单的获客公司。我们是 **AI 驱动的全球 B2B
+商业增长服务**：帮助中国有产品、有供应链、有交付能力的企业，找到海外真正有
+采购需求的客户，持续协助从市场研究、客户开发、询盘到订单跟进。客户买的不是
+数据数量，而是四个结果：知道去哪里卖、卖给谁、获得有效商业对话、转化为订单。
+
+核心服务五段：Market Intelligence 市场情报 / Buyer Intelligence 采购商情报 /
+AI Lead Generation 客户开发 / Sales Pipeline 销售转化 / Customer Growth 客户经营。
+架构与五 Agent 设计见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)，
+合规见 [docs/COMPLIANCE.md](docs/COMPLIANCE.md)，引擎代码 `baize_engine.py`，
+命令行 `baize.py`，网页界面 `web/index.html`。
 
 ## 首批客户画像（ICP）
 
