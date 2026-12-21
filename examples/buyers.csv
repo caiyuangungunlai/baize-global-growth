@@ -1,0 +1,4 @@
+company,country,buyer_type,website,contact_name,contact_role,email,source_url,business_summary,fit_reason,verified,stage,notes
+Example Industrial Supply LLC,UAE,wholesaler,https://example.com,,,,"https://example.com/about","industrial valve and pipeline fittings distributor","经销工业阀门与管件，与产品线直接匹配",yes,researched,示例行：真实使用时替换为核验过的真实买家
+Example Process Equipment GmbH,Germany,importer,https://example.org,,,,"https://example.org/company","process equipment and industrial components importer","进口工业部件，需核实认证要求",yes,researched,示例行
+Unverified Trading Co,UAE,trader,,,,,,general trading,,no,researched,示例行：未核实会被拦截不可开发
