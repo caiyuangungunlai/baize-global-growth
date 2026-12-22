@@ -3,6 +3,11 @@
 > **WHITE SPACE｜白泽** · AI-Powered Global Business Growth Partner
 > Discover Markets. Find Buyers. Build Relationships. Grow Revenue.
 
+## 🌐 网页版工具（点开直接用，不用装）
+
+**https://caiyuangungunlai.github.io/baize-global-growth/**
+
+手机/电脑点开就能用：输入参数出结果，可复制/下载。免费版直接用，付费档见爱发电 https://afdian.com/a/opcbaize
 **这是一个直接能用的工具，不是文章。** 输入产品信息，立刻生成一整套海外买家开发工作包：
 市场研究、买家画像、目标买家清单模板、开发信草稿、CRM 跟进表、佣金测算。
 零依赖、零配置、本地运行（Python 3 标准库），不发送任何邮件，不编造买家，不承诺订单。
@@ -24,7 +29,7 @@
 python3 baize.py demo
 
 # 2) 网页界面：填表生成 + 下载全部文件（或双击 start.sh / start.bat）
-python3 baize.py serve            # 打开 http://127.0.0.1:8765
+python3 baize.py serve            # 打开 （本地运行后浏览器打开）
 
 # 3) 交互问答：按提示填产品信息
 python3 baize.py wizard
